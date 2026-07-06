@@ -1,0 +1,263 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap");
+@import "tailwindcss";
+
+/* ============================================================
+   OpsPilot AI — Global Design System
+   ============================================================ */
+
+
+/* ---- CSS Custom Properties ---- */
+:root {
+  /* Brand Palette */
+  --color-primary: 245 70% 60%;          /* Indigo */
+  --color-primary-dark: 250 75% 50%;
+  --color-accent: 270 80% 65%;           /* Violet */
+  --color-success: 145 63% 49%;
+  --color-warning: 38 92% 50%;
+  --color-danger: 0 84% 60%;
+  --color-info: 199 89% 48%;
+
+  /* Background layers (dark-first) */
+  --bg-base: 222 47% 5%;                 /* #070d1c almost black */
+  --bg-surface: 224 40% 8%;             /* cards, sidebar */
+  --bg-elevated: 226 35% 11%;           /* modals, dropdowns */
+  --bg-hover: 228 30% 14%;
+
+  /* Border */
+  --border-subtle: 228 25% 18%;
+  --border-default: 228 22% 22%;
+
+  /* Text */
+  --text-primary: 210 40% 98%;
+  --text-secondary: 215 25% 65%;
+  --text-muted: 215 20% 45%;
+  --text-disabled: 215 15% 30%;
+
+  /* Sidebar */
+  --sidebar-width: 260px;
+  --sidebar-collapsed-width: 72px;
+
+  /* Topbar */
+  --topbar-height: 64px;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.4), 0 1px 2px -1px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 16px 0 rgb(0 0 0 / 0.5);
+  --shadow-lg: 0 10px 40px 0 rgb(0 0 0 / 0.6);
+  --shadow-glow: 0 0 24px 0 hsl(var(--color-primary) / 0.25);
+
+  /* Transitions */
+  --transition-fast: 120ms ease;
+  --transition-base: 200ms ease;
+  --transition-slow: 350ms ease;
+}
+
+/* ---- Base Styles ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background-color: hsl(var(--bg-base));
+  color: hsl(var(--text-primary));
+  line-height: 1.6;
+  min-height: 100dvh;
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--bg-base));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border-default));
+  border-radius: 100px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--text-muted));
+}
+
+/* ---- Focus Ring ---- */
+:focus-visible {
+  outline: 2px solid hsl(var(--color-primary));
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ---- Selection ---- */
+::selection {
+  background-color: hsl(var(--color-primary) / 0.3);
+  color: hsl(var(--text-primary));
+}
+
+/* ============================================================
+   Layout Utilities
+   ============================================================ */
+
+.ops-layout {
+  display: flex;
+  min-height: 100dvh;
+}
+
+.ops-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-left: var(--sidebar-width);
+  transition: margin-left var(--transition-slow);
+}
+
+.ops-main.sidebar-collapsed {
+  margin-left: var(--sidebar-collapsed-width);
+}
+
+.ops-content {
+  flex: 1;
+  padding: 28px 32px;
+  margin-top: var(--topbar-height);
+  max-width: 1600px;
+  width: 100%;
+}
+
+/* ============================================================
+   Glassmorphism Surfaces
+   ============================================================ */
+
+.glass {
+  background: hsl(var(--bg-surface) / 0.7);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid hsl(var(--border-subtle));
+}
+
+.glass-elevated {
+  background: hsl(var(--bg-elevated) / 0.85);
+  backdrop-filter: blur(20px) saturate(200%);
+  -webkit-backdrop-filter: blur(20px) saturate(200%);
+  border: 1px solid hsl(var(--border-default));
+}
+
+/* ============================================================
+   Gradient Text
+   ============================================================ */
+
+.gradient-text {
+  background: linear-gradient(
+    135deg,
+    hsl(var(--color-primary)) 0%,
+    hsl(var(--color-accent)) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================================
+   Brand Gradient Background
+   ============================================================ */
+
+.gradient-bg {
+  background: linear-gradient(
+    135deg,
+    hsl(var(--color-primary) / 0.15) 0%,
+    hsl(var(--color-accent) / 0.08) 50%,
+    transparent 100%
+  );
+}
+
+/* ============================================================
+   Animations
+   ============================================================ */
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 hsl(var(--color-success) / 0.4); }
+  50%       { box-shadow: 0 0 0 6px hsl(var(--color-success) / 0); }
+}
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position: 200% 0; }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease forwards;
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 0.3s ease forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* ============================================================
+   Skeleton Loading
+   ============================================================ */
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--bg-elevated)) 25%,
+    hsl(var(--border-subtle)) 50%,
+    hsl(var(--bg-elevated)) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* ============================================================
+   Status Colors
+   ============================================================ */
+
+.status-active    { color: hsl(var(--color-success)); }
+.status-warning   { color: hsl(var(--color-warning)); }
+.status-danger    { color: hsl(var(--color-danger)); }
+.status-info      { color: hsl(var(--color-info)); }
+.status-muted     { color: hsl(var(--text-muted)); }
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+
+@media (max-width: 768px) {
+  .ops-main {
+    margin-left: 0;
+  }
+
+  .ops-content {
+    padding: 16px;
+  }
+}
