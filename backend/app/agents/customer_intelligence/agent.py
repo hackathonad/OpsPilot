@@ -139,7 +139,7 @@ class CustomerIntelligenceAgent(BaseAgent):
         return EmailAnalysisInput(
             email_id=payload.email_id,
             sender_name=getattr(email_record, "customer_name", None) or payload.sender_name,
-            sender_email=getattr(email_record, "email", None) or payload.sender_email,
+            sender_email=getattr(email_record, "sender", None) or payload.sender_email,
             subject=getattr(email_record, "subject", None) or payload.subject,
             body=getattr(email_record, "body", None) or payload.body,
         )

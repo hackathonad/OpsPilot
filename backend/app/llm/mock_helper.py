@@ -135,6 +135,24 @@ def get_mock_response(messages: List[LLMMessage], model: str, provider_name: str
             finish_reason="stop"
         )
 
+    # Check if it's the Operations Analytics Agent
+    elif "Operations Analytics" in system_msg or "OPERATIONAL HEALTH SCORE" in user_msg:
+        mock_analytics_json = {
+            "executive_summary": "Operations health is currently stable at 90.0/100. Completed workflows are running efficiently. Supplier reliability and lead times are within targets, though reorders for mesh office chairs are recommended due to low stock.",
+            "recommendations": [
+                "Reorder WK-100 and mesh office chairs immediately to prevent supply bottlenecks.",
+                "Renegotiate delivery SLAs with Alpha Keyboards Ltd. to avoid future PO delays.",
+                "Review manual approval configurations to expedite bulk purchase requests."
+            ]
+        }
+        return LLMResponse(
+            content=json.dumps(mock_analytics_json),
+            model=model,
+            provider=provider_name,
+            tokens_used=120,
+            finish_reason="stop"
+        )
+
     # Generic fallback
     return LLMResponse(
         content='{"status": "success"}',

@@ -10,6 +10,7 @@ from app.agents.inventory.workflow_event_logger import WorkflowEventLogger
 from app.agents.procurement.agent import procurement_agent
 from app.agents.supplier_communication.agent import supplier_communication_agent
 from app.agents.approval.agent import approval_agent
+from app.agents.analytics.agent import operations_analytics_agent
 from app.models.agent_execution import AgentExecution
 
 
@@ -44,6 +45,11 @@ class AgentDispatcher:
             enriched = {**input_data, "workflow_log_id": self.workflow_log_id}
             output = await approval_agent.execute(
                 input_data=enriched, db=self.db
+            )
+        elif agent_type == "operations_analytics":
+            # Direct pass-through execution
+            output = await operations_analytics_agent.execute(
+                input_data=input_data, db=self.db
             )
         else:
             raise ValueError(f"Unknown agent_type '{agent_type}'")

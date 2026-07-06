@@ -61,6 +61,43 @@ def init_db() -> None:
         except Exception as migration_error:
             logger.warning(f"Database migration check completed or skipped: {migration_error}")
 
+        # ── Database Migration: Backfill supplier_replies memory columns ──
+        try:
+            with engine.begin() as conn:
+                is_sqlite = engine.url.drivername.startswith("sqlite")
+
+                columns = []
+                if is_sqlite:
+                    result = conn.execute(text("PRAGMA table_info(supplier_replies)")).all()
+                    columns = [row[1] for row in result]
+                else:
+                    result = conn.execute(text(
+                        "SELECT column_name FROM information_schema.columns WHERE table_name='supplier_replies'"
+                    )).all()
+                    columns = [row[0] for row in result]
+
+                if columns:
+                    if "po_number" not in columns:
+                        logger.info("Adding po_number column to supplier_replies...")
+                        conn.execute(text("ALTER TABLE supplier_replies ADD COLUMN po_number VARCHAR"))
+                    if "estimated_delivery" not in columns:
+                        logger.info("Adding estimated_delivery column to supplier_replies...")
+                        conn.execute(text("ALTER TABLE supplier_replies ADD COLUMN estimated_delivery DATETIME"))
+                    if "tracking_number" not in columns:
+                        logger.info("Adding tracking_number column to supplier_replies...")
+                        conn.execute(text("ALTER TABLE supplier_replies ADD COLUMN tracking_number VARCHAR"))
+                    if "invoice_number" not in columns:
+                        logger.info("Adding invoice_number column to supplier_replies...")
+                        conn.execute(text("ALTER TABLE supplier_replies ADD COLUMN invoice_number VARCHAR"))
+                    if "delivery_status" not in columns:
+                        logger.info("Adding delivery_status column to supplier_replies...")
+                        conn.execute(text("ALTER TABLE supplier_replies ADD COLUMN delivery_status VARCHAR"))
+                    if "parsed_data" not in columns:
+                        logger.info("Adding parsed_data column to supplier_replies...")
+                        conn.execute(text("ALTER TABLE supplier_replies ADD COLUMN parsed_data JSON"))
+        except Exception as migration_error:
+            logger.warning(f"Supplier replies migration check completed or skipped: {migration_error}")
+
         # ── Seed Default System User (ID = 1) ──
         from app.database.session import SessionLocal
         db = SessionLocal()

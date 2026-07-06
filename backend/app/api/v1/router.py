@@ -14,6 +14,9 @@ from app.api.v1.endpoints import (
     supervisor,
     supplier_communication,
     approval_agent,
+    analytics,
+    copilot,
+    memory,
 )
 
 api_router = APIRouter()
@@ -39,4 +42,19 @@ api_router.include_router(
     approval_agent.router,
     prefix="/approval-agent",
     tags=["Approval Agent"],
+)
+api_router.include_router(
+    analytics.router,
+    prefix="/analytics",
+    tags=["Operations Analytics"],
+)
+api_router.include_router(
+    copilot.router,
+    prefix="/copilot",
+    tags=["Executive Copilot"],
+)
+api_router.include_router(
+    memory.router,
+    prefix="/memory",
+    tags=["AI Memory"],
 )

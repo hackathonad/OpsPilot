@@ -16,6 +16,9 @@ def _build_registry() -> Dict[str, BaseAgent]:
     from app.agents.supervisor.agent import supervisor_agent
     from app.agents.supplier_communication.agent import supplier_communication_agent
     from app.agents.approval.agent import approval_agent
+    from app.agents.analytics.agent import operations_analytics_agent
+    from app.agents.executive_copilot.agent import executive_copilot_agent
+    from app.agents.memory.agent import memory_agent
     return {
         "customer_intelligence": customer_intelligence_agent,
         "inventory": inventory_agent,
@@ -24,6 +27,9 @@ def _build_registry() -> Dict[str, BaseAgent]:
         "supervisor": supervisor_agent,
         "supplier_communication": supplier_communication_agent,
         "approval": approval_agent,
+        "operations_analytics": operations_analytics_agent,
+        "executive_copilot": executive_copilot_agent,
+        "memory": memory_agent,
     }
 
 

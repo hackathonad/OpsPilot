@@ -12,6 +12,8 @@ import {
   BarChart3,
   GitBranch,
   Bot,
+  Sparkles,
+  History,
   Settings,
   ChevronLeft,
   ChevronRight,
@@ -58,6 +60,16 @@ const NAV_ITEMS = [
     label: "Analytics",
     href: "/analytics",
     icon: BarChart3,
+  },
+  {
+    label: "AI Memory",
+    href: "/memory",
+    icon: History,
+  },
+  {
+    label: "Executive Copilot",
+    href: "/copilot",
+    icon: Sparkles,
   },
   {
     label: "Workflow Monitor",
